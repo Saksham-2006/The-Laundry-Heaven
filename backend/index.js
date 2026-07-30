@@ -9,9 +9,9 @@ app.use(
   cors({
     origin: [
       "http://localhost:5173",
-      "https://your-vercel-app.vercel.app",
+      "https://the-laundry-heaven-chi.vercel.app/",
     ],
-  })
+  }),
 );
 app.use(express.json());
 
