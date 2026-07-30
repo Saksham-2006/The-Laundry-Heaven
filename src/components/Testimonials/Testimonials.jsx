@@ -6,7 +6,7 @@ export default function Testimonials() {
     const [data, setData] = useState(null);
 
     useEffect(() => {
-        fetch("/api/reviews")
+        fetch(`${import.meta.env.VITE_API_URL}/api/reviews`)
             .then((res) => res.json())
             .then(setData)
             .catch(console.error);
