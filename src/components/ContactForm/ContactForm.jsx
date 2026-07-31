@@ -76,7 +76,7 @@ export default function ContactForm() {
             <div className="bg-white rounded-2xl p-8 border-3 m-5">
                 {alert.show && (
                     <div
-                        className={`fixed bottom-6 right-6 z-50 rounded-xl px-6 py-4 shadow-xl transition-all duration-300
+                        className={`fixed bottom-6 left-6 z-50 rounded-xl px-6 py-4 shadow-xl transition-all duration-300
         ${alert.type === "success"
                                 ? "border-teal-500 border-3 text-teal-600 font-extrabold bg-teal-100"
                                 : "border-red-500 border-3 text-red-600 font-extrabold bg-red-100"

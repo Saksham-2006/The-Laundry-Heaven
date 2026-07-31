@@ -70,7 +70,7 @@ export default function BookServiceModal({
             console.error(error);
             showAlert("error", "Something went wrong. Please try again.");
         }
-        
+
         setBookingData({
             name: "",
             phone: "",
@@ -87,7 +87,7 @@ export default function BookServiceModal({
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-5">
             {alert.show && (
                 <div
-                    className={`fixed bottom-6 right-6 z-50 rounded-xl px-6 py-4 shadow-xl transition-all duration-300
+                    className={`fixed bottom-6 left-6 z-50 rounded-xl px-6 py-4 shadow-xl transition-all duration-300
         ${alert.type === "success"
                             ? "border-teal-500 border-3 text-teal-600 font-extrabold bg-teal-100"
                             : "border-red-500 border-3 text-red-600 font-extrabold bg-red-100"
