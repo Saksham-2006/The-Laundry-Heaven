@@ -53,7 +53,6 @@ export default function BookServiceModal({
             return;
         }
         try {
-            console.log(bookingData);
             const response = await fetch(`${import.meta.env.VITE_API_URL}/api/book-service`, {
                 method: "POST",
                 headers: {
