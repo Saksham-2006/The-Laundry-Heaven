@@ -1,7 +1,7 @@
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
-import transporter from "./mailer.js";
+import resend from "./mailer.js";
 transporter.verify((error, success) => {
   if (error) {
     console.error("SMTP Verify Error:", error);
@@ -19,7 +19,7 @@ app.use(
     ],
     methods: ["GET", "POST"],
     credentials: true,
-  })
+  }),
 );
 app.use(express.json());
 
@@ -58,37 +58,40 @@ app.post("/api/contact", async (req, res) => {
 
     if (!name || !email || !message) {
       return res.status(400).json({
+        success: false,
         message: "Please fill in all required fields.",
       });
     }
 
-    await transporter.sendMail({
-      from: process.env.EMAIL_USER,
+    await resend.emails.send({
+      from: "Laundry Heaven <onboarding@resend.dev>",
       to: process.env.EMAIL_USER,
       subject: `New Contact Form - ${name}`,
       html: `
-                <h2>New Contact Form Submission</h2>
+        <h2>New Contact Form Submission</h2>
 
-                <p><strong>Name:</strong> ${name}</p>
+        <p><strong>Name:</strong> ${name}</p>
 
-                <p><strong>Email:</strong> ${email}</p>
+        <p><strong>Email:</strong> ${email}</p>
 
-                <p><strong>Phone:</strong> ${phone || "Not provided"}</p>
+        <p><strong>Phone:</strong> ${phone || "Not provided"}</p>
 
-                <p><strong>Message:</strong></p>
+        <p><strong>Message:</strong></p>
 
-                <p>${message}</p>
-            `,
+        <p>${message}</p>
+      `,
     });
 
     res.json({
+      success: true,
       message: "Message sent successfully!",
     });
   } catch (error) {
     console.error(error);
 
     res.status(500).json({
-      message: "Failed to send message.",
+      success: false,
+      message: error.message,
     });
   }
 });
@@ -104,25 +107,25 @@ app.post("/api/book-service", async (req, res) => {
       });
     }
 
-    await transporter.sendMail({
-      from: process.env.EMAIL_USER,
+    await resend.emails.send({
+      from: "Laundry Heaven <onboarding@resend.dev>",
       to: process.env.EMAIL_USER,
-      subject: `New Contact Form - ${name}`,
+      subject: `New Booking Request - ${name}`,
       html: `
-              <h2>New Booking Request</h2>
+        <h2>New Booking Request</h2>
 
-              <p><strong>Name:</strong> ${name}</p>
+        <p><strong>Name:</strong> ${name}</p>
 
-              <p><strong>Phone:</strong> ${phone}</p>
+        <p><strong>Phone:</strong> ${phone}</p>
 
-              <p><strong>Address:</strong> ${address}</p>
+        <p><strong>Address:</strong> ${address}</p>
 
-              <p><strong>Service:</strong> ${service}</p>
+        <p><strong>Service:</strong> ${service}</p>
 
-              <p><strong>Pickup Date:</strong> ${pickupDate}</p>
+        <p><strong>Pickup Date:</strong> ${pickupDate}</p>
 
-              <p><strong>Pickup Time:</strong> ${pickupTime}</p>
-`,
+        <p><strong>Pickup Time:</strong> ${pickupTime}</p>
+      `,
     });
 
     res.json({
@@ -134,7 +137,7 @@ app.post("/api/book-service", async (req, res) => {
 
     res.status(500).json({
       success: false,
-      message: "Failed to send booking request.",
+      message: error.message,
     });
   }
 });

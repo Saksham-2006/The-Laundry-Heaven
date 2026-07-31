@@ -67,13 +67,7 @@ export default function ContactForm() {
 
         } catch (error) {
             console.error(error);
-
-            res.status(500).json({
-                success: false,
-                message: error.message,
-                code: error.code,
-                stack: process.env.NODE_ENV === "development" ? error.stack : undefined,
-            });
+            showAlert("error", error.message || "Something went wrong.");
         }
     };
 
