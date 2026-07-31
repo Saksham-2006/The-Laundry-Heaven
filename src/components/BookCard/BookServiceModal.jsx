@@ -53,6 +53,7 @@ export default function BookServiceModal({
             return;
         }
         try {
+            console.log(bookingData);
             const response = await fetch(`${import.meta.env.VITE_API_URL}/api/book-service`, {
                 method: "POST",
                 headers: {
@@ -68,6 +69,14 @@ export default function BookServiceModal({
             showAlert("success", "Booked");
         } catch (error) {
             showAlert("error", "Something went wrong. Please try again.");
+            console.error(error);
+
+            res.status(500).json({
+                success: false,
+                message: error.message,
+                code: error.code,
+                stack: process.env.NODE_ENV === "development" ? error.stack : undefined,
+            });
         }
         setBookingData({
             name: "",
